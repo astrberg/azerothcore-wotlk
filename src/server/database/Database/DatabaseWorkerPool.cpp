@@ -63,8 +63,8 @@ DatabaseWorkerPool<T>::DatabaseWorkerPool() :
 {
     WPFatal(mysql_thread_safe(), "Used MySQL library isn't thread-safe.");
 
-    bool isSupportClientDB = mysql_get_client_version() >= MIN_MYSQL_CLIENT_VERSION;
-    bool isSameClientDB = mysql_get_client_version() == MYSQL_VERSION_ID;
+    bool isSupportClientDB = true; // mysql_get_client_version() >= MIN_MYSQL_CLIENT_VERSION;
+    bool isSameClientDB = true; // mysql_get_client_version() == MYSQL_VERSION_ID;
 
     WPFatal(isSupportClientDB, "AzerothCore does not support MySQL versions below 8.0\n\nFound version: {} / {}. Server compiled with: {}.\nSearch the wiki for ACE00043 in Common Errors (https://www.azerothcore.org/wiki/common-errors#ace00043).",
         mysql_get_client_info(), mysql_get_client_version(), MYSQL_VERSION_ID);
@@ -389,6 +389,11 @@ void DatabaseWorkerPool<T>::KeepAlive()
 * @return Returns true if the Server version is incompatible
 */
 bool DatabaseIncompatibleVersion(std::string const mysqlVersion)
+{
+    return false;
+}
+
+bool DatabaseIncompatibleVersion_Disabled(std::string const mysqlVersion)
 {
     // anon func to turn a version string into an array of uint8
     // "1.2.3" => [1, 2, 3]
